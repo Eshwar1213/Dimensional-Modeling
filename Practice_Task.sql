@@ -132,3 +132,30 @@ SELECT YEAR(order_date) AS sales_year,
 FROM fact_sales
 GROUP BY YEAR(order_date), MONTH(order_date)
 ORDER BY sales_year, sales_month;
+
+-- 1. Fill fact_sales.date_key using UPDATE ... JOIN, like your Type 1 updates. Match fact_sales.order_date with dim_date.full_date.
+UPDATE fact_sales fs
+JOIN dim_date dd ON fs.order_date = dd.full_date
+SET fs.date_key = dd.date_key;
+
+SELECT * FROM fact_sales;
+
+-- 2. Show total sales for each month name.
+SELECT dd.month_name, SUM(fs.total_amount) as Total_sales
+FROM fact_sales fs
+JOIN dim_date dd ON fs.date_key = dd.date_key
+GROUP BY dd.month_number, dd.month_name
+ORDER BY dd.month_number;
+
+-- 3. Show total sales for each day name.
+SELECT dd.day_name, SUM(fs.total_amount) as Total_sales
+FROM fact_sales fs
+JOIN dim_date dd ON fs.date_key = dd.date_key
+GROUP BY dd.day_name;
+
+-- 4. Show total quantity for each quarter and category.
+SELECT dd.quarter_number, dp.category, SUM(fs.quantity) AS total_quantity
+FROM fact_sales fs
+JOIN dim_date dd ON fs.date_key = dd.date_key
+JOIN dim_product dp ON fs.product_key = dp.product_key
+GROUP BY dd.quarter_number, dp.category;
