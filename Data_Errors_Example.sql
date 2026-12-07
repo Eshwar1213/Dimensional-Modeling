@@ -143,3 +143,5 @@ SELECT * FROM dim_product;
 -- 2	        102	        Mouse	        Electronics
 -- 3	        103	        Notebook	    Stationery
 -- 4	        104	        Pen	            **Office**
+
+-- Pen is now Office and its product_key is unchanged. You've got SCD Type 1.
