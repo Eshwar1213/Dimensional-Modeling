@@ -29,8 +29,8 @@ INSERT INTO dim_customer (customer_id, customer_name, customer_city)
 SELECT DISTINCT r.customer_id, r.customer_name, r.customer_city
 FROM raw_sales r
 WHERE NOT EXISTS (
-    SELECT 1 FROM dim_customer d
-    WHERE d.customer_id = r.customer_id
+    SELECT 1 FROM dim_customer dc
+    WHERE dc.customer_id = r.customer_id
 );  -- (No new record -- Run Successfully -- Return 0 rows)
 
 
